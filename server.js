@@ -15,8 +15,11 @@ const app  = express();
 const PORT = process.env.PORT || 3000;
 
 // ── MIDDLEWARE ────────────────────────────────
+<<<<<<< HEAD
 // Trust Render/proxy so rate limiter reads real client IP (not Render's shared IP)
 app.set('trust proxy', 1);
+=======
+>>>>>>> 14c856b14bfb2a6db8360e5c16058024499ff425
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cors({
@@ -31,12 +34,20 @@ app.use(express.static(path.join(__dirname)));
 // ── RATE LIMITING ────────────────────────────
 const contactLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
+<<<<<<< HEAD
   max: 10,                   // 10 submissions per IP per 15 min
   standardHeaders: true,
   legacyHeaders: false,
   keyGenerator: (req) => req.headers['x-forwarded-for']?.split(',')[0].trim() || req.ip,
   message: {
     error: 'Too many messages sent. Please try again after 15 minutes.'
+=======
+  max: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    error: 'Too many requests from this IP — please try again after 15 minutes.'
+>>>>>>> 14c856b14bfb2a6db8360e5c16058024499ff425
   }
 });
 
