@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priyanshu Raj — ML Engineer | AI Developer</title>
+  <meta name="description"
+    content="Portfolio of Priyanshu Raj — AI-focused Software Engineer specializing in NLP, Generative AI, Deep Learning, RAG Pipelines, and LangChain." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ========== BOOT OVERLAY ========== -->
+  <div id="boot-overlay" aria-hidden="true">
+    <canvas id="boot-canvas"></canvas>
+    <div class="boot-content">
+      <div class="boot-logo">
+        <svg class="arc-reactor-boot" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="55" fill="none" stroke="#00d4ff" stroke-width="1" opacity="0.3" />
+          <circle cx="60" cy="60" r="45" fill="none" stroke="#00d4ff" stroke-width="1.5" opacity="0.5" />
+          <circle cx="60" cy="60" r="35" fill="none" stroke="#00d4ff" stroke-width="2" opacity="0.7" />
+          <circle cx="60" cy="60" r="22" fill="#00d4ff22" stroke="#00d4ff" stroke-width="2.5" />
+          <circle cx="60" cy="60" r="12" fill="#00d4ff66" stroke="#00d4ff" stroke-width="2" />
+          <circle cx="60" cy="60" r="5" fill="#00d4ff" />
+          <g class="reactor-lines">
+            <line x1="60" y1="5" x2="60" y2="38" stroke="#00d4ff" stroke-width="1.5" opacity="0.6" />
+            <line x1="60" y1="82" x2="60" y2="115" stroke="#00d4ff" stroke-width="1.5" opacity="0.6" />
+            <line x1="5" y1="60" x2="38" y2="60" stroke="#00d4ff" stroke-width="1.5" opacity="0.6" />
+            <line x1="82" y1="60" x2="115" y2="60" stroke="#00d4ff" stroke-width="1.5" opacity="0.6" />
+            <line x1="21" y1="21" x2="42" y2="42" stroke="#00d4ff" stroke-width="1" opacity="0.4" />
+            <line x1="78" y1="78" x2="99" y2="99" stroke="#00d4ff" stroke-width="1" opacity="0.4" />
+            <line x1="99" y1="21" x2="78" y2="42" stroke="#00d4ff" stroke-width="1" opacity="0.4" />
+            <line x1="21" y1="99" x2="42" y2="78" stroke="#00d4ff" stroke-width="1" opacity="0.4" />
+          </g>
+        </svg>
+      </div>
+      <div class="boot-text">
+        <div class="boot-title" id="boot-title">JARVIS — v4.8.2</div>
+        <div class="boot-status" id="boot-status"></div>
+        <div class="boot-bars" id="boot-bars">
+          <div class="boot-bar-row">
+            <span class="bar-label">NEURAL NET</span>
+            <div class="bar-track">
+              <div class="bar-fill" id="bar1"></div>
+            </div>
+            <span class="bar-pct" id="pct1">0%</span>
+          </div>
+          <div class="boot-bar-row">
+            <span class="bar-label">AI SYSTEMS</span>
+            <div class="bar-track">
+              <div class="bar-fill" id="bar2"></div>
+            </div>
+            <span class="bar-pct" id="pct2">0%</span>
+          </div>
+          <div class="boot-bar-row">
+            <span class="bar-label">INTERFACE</span>
+            <div class="bar-track">
+              <div class="bar-fill" id="bar3"></div>
+            </div>
+            <span class="bar-pct" id="pct3">0%</span>
+          </div>
+          <div class="boot-bar-row">
+            <span class="bar-label">DATA LINKS</span>
+            <div class="bar-track">
+              <div class="bar-fill" id="bar4"></div>
+            </div>
+            <span class="bar-pct" id="pct4">0%</span>
+          </div>
+        </div>
+        <div class="boot-welcome" id="boot-welcome"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- Scanline Overlay -->
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="hud-scanline" aria-hidden="true"></div>
+
+  <!-- Particle Canvas -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Hexagonal Grid -->
+  <div class="hex-grid-wrapper" aria-hidden="true">
+    <canvas id="hex-canvas"></canvas>
+  </div>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav id="navbar" role="navigation" aria-label="Primary navigation">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo" aria-label="Home">
+        <svg width="32" height="32" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#00d4ff" stroke-width="2" opacity="0.4" />
+          <circle cx="60" cy="60" r="35" fill="none" stroke="#00d4ff" stroke-width="2" opacity="0.7" />
+          <circle cx="60" cy="60" r="18" fill="#00d4ff33" stroke="#00d4ff" stroke-width="2" />
+          <circle cx="60" cy="60" r="8" fill="#00d4ff" />
+        </svg>
+        <span>P.RAJ</span>
+      </a>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+        <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#volunteering" class="nav-link" data-section="volunteering">Volunteer</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+      <div class="nav-indicator" id="nav-indicator" aria-hidden="true"></div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <ul role="list">
+      <li><a href="#about" class="mobile-link">About</a></li>
+      <li><a href="#skills" class="mobile-link">Skills</a></li>
+      <li><a href="#experience" class="mobile-link">Experience</a></li>
+      <li><a href="#projects" class="mobile-link">Projects</a></li>
+      <li><a href="#volunteering" class="mobile-link">Volunteer</a></li>
+      <li><a href="#contact" class="mobile-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <main>
+    <!-- ========== HERO SECTION ========== -->
+    <section id="hero" class="hero-section" aria-label="Hero">
+      <div class="hero-container">
+        <div class="hero-left">
+          <div class="hud-tag reveal-item">[ SYSTEM ONLINE — SECTOR 7 ]</div>
+          <h1 class="hero-name reveal-item">Priyanshu<br /><span class="name-accent">Raj</span></h1>
+          <div class="hero-role reveal-item">
+            <span class="role-prefix">&gt; </span>
+            <span id="typed-role"></span>
+            <span class="cursor-blink">|</span>
+          </div>
+          <p class="hero-bio reveal-item">
+            AI-focused Software Engineer specializing in <span class="highlight">NLP</span>,
+            <span class="highlight">Generative AI</span>, and <span class="highlight">Deep Learning</span>.
+            Building end-to-end intelligent systems with RAG Pipelines, LangChain, and Agentic AI architectures.
+          </p>
+          <div class="hero-cta reveal-item">
+            <a href="#projects" class="btn btn-primary">
+              <span class="btn-glow"></span>
+              View Projects
+            </a>
+            <a href="/api/resume" class="btn btn-secondary" id="resume-btn" target="_blank" rel="noopener">
+              Download Resume
+            </a>
+          </div>
+          <div class="hero-stats reveal-item">
+            <div class="stat-item">
+              <span class="stat-num" data-target="2">0</span>
+              <span class="stat-label">Projects</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-num" data-target="3">0</span>
+              <span class="stat-label">Volunteer Roles</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-num" data-target="8">0</span>
+              <span class="stat-label">Technologies</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-right reveal-item">
+          <div class="arc-reactor-wrapper">
+            <svg id="arc-reactor" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg"
+              aria-label="Arc reactor animation">
+              <!-- Outer rotating ring -->
+              <circle cx="150" cy="150" r="140" fill="none" stroke="#00d4ff" stroke-width="1" opacity="0.15" />
+              <g class="ring-rotate-slow">
+                <circle cx="150" cy="150" r="135" fill="none" stroke="#00d4ff" stroke-width="1.5" stroke-dasharray="8 6"
+                  opacity="0.4" />
+                <circle cx="150" cy="10" r="4" fill="#00d4ff" />
+                <circle cx="150" cy="290" r="4" fill="#00d4ff" />
+                <circle cx="10" cy="150" r="4" fill="#00d4ff" />
+                <circle cx="290" cy="150" r="4" fill="#00d4ff" />
+              </g>
+
+              <!-- Middle ring rotating opposite -->
+              <g class="ring-rotate-fast-rev">
+                <circle cx="150" cy="150" r="110" fill="none" stroke="#f39c12" stroke-width="1.5"
+                  stroke-dasharray="4 12" opacity="0.35" />
+              </g>
+
+              <!-- Static rings -->
+              <circle cx="150" cy="150" r="90" fill="none" stroke="#00d4ff" stroke-width="1" opacity="0.5" />
+              <circle cx="150" cy="150" r="70" fill="#00d4ff08" stroke="#00d4ff" stroke-width="2" opacity="0.7" />
+              <circle cx="150" cy="150" r="50" fill="#00d4ff15" stroke="#00d4ff" stroke-width="2.5" />
+
+              <!-- Core glow  -->
+              <circle cx="150" cy="150" r="30" fill="#00d4ff33" stroke="#00d4ff" stroke-width="3" class="core-pulse" />
+              <circle cx="150" cy="150" r="18" fill="#00d4ff88" class="core-pulse-inner" />
+              <circle cx="150" cy="150" r="8" fill="#ffffff" class="core-bright" />
+
+              <!-- HUD tick marks on outer ring -->
+              <g class="ring-rotate-slow" opacity="0.5">
+                <line x1="150" y1="12" x2="150" y2="22" stroke="#00d4ff" stroke-width="2" />
+                <line x1="150" y1="278" x2="150" y2="288" stroke="#00d4ff" stroke-width="2" />
+                <line x1="12" y1="150" x2="22" y2="150" stroke="#00d4ff" stroke-width="2" />
+                <line x1="278" y1="150" x2="288" y2="150" stroke="#00d4ff" stroke-width="2" />
+                <line x1="52" y1="47" x2="58" y2="55" stroke="#00d4ff" stroke-width="1.5" />
+                <line x1="245" y1="47" x2="239" y2="55" stroke="#00d4ff" stroke-width="1.5" />
+                <line x1="52" y1="253" x2="58" y2="245" stroke="#00d4ff" stroke-width="1.5" />
+                <line x1="245" y1="253" x2="239" y2="245" stroke="#00d4ff" stroke-width="1.5" />
+              </g>
+
+              <!-- HUD radial lines -->
+              <line x1="150" y1="80" x2="150" y2="120" stroke="#00d4ff" stroke-width="1" opacity="0.4" />
+              <line x1="150" y1="180" x2="150" y2="220" stroke="#00d4ff" stroke-width="1" opacity="0.4" />
+              <line x1="80" y1="150" x2="120" y2="150" stroke="#00d4ff" stroke-width="1" opacity="0.4" />
+              <line x1="180" y1="150" x2="220" y2="150" stroke="#00d4ff" stroke-width="1" opacity="0.4" />
+
+              <!-- Corner HUD elements -->
+              <g opacity="0.6" fill="none" stroke="#00d4ff" stroke-width="1.5">
+                <polyline points="30,30 15,30 15,15 30,15" />
+                <polyline points="270,30 285,30 285,15 270,15" />
+                <polyline points="30,270 15,270 15,285 30,285" />
+                <polyline points="270,270 285,270 285,285 270,285" />
+              </g>
+
+              <!-- Status text -->
+              <text x="150" y="25" text-anchor="middle" fill="#00d4ff" font-family="'Share Tech Mono'" font-size="8"
+                opacity="0.7">ARC.REACTOR.ONLINE</text>
+              <text x="25" y="155" text-anchor="middle" fill="#00d4ff" font-family="'Share Tech Mono'" font-size="7"
+                opacity="0.6" transform="rotate(-90, 25, 155)">POWER:∞</text>
+              <text x="275" y="145" text-anchor="middle" fill="#f39c12" font-family="'Share Tech Mono'" font-size="7"
+                opacity="0.6" transform="rotate(90, 275, 145)">STATUS:OK</text>
+            </svg>
+            <div class="reactor-glow-pulse"></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll-hint" aria-hidden="true">
+        <span>SCROLL</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT SECTION ========== -->
+    <section id="about" class="section about-section" aria-label="About Me">
+      <div class="section-container">
+        <div class="section-header reveal-item">
+          <div class="section-tag">[ IDENTITY SCAN ]</div>
+          <h2 class="section-title">About <span class="accent">Me</span></h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="about-grid">
+          <div class="about-text">
+            <p class="reveal-item">
+              I am an <span class="highlight">AI-focused Software Engineer</span> currently pursuing
+              B.Tech in Computer Science & Engineering at
+              <span class="highlight">KIET Group of Institutions, Ghaziabad</span> (2024–2028).
+            </p>
+            <p class="reveal-item">
+              My core expertise lies in building production-grade systems with <span class="highlight">NLP</span>,
+              <span class="highlight">Generative AI</span>, <span class="highlight">Deep Learning</span>, and
+              <span class="highlight">Machine Learning</span>. I architect RAG Pipelines, Agentic AI workflows,
+              and LangChain-powered applications that solve real-world problems.
+            </p>
+            <p class="reveal-item">
+              Beyond AI, I am skilled in <span class="highlight">Flutter/Dart</span> for cross-platform apps
+              and <span class="highlight">JavaScript (ES6)</span> for full-stack web development.
+              I hold a strong foundation in <span class="highlight">DSA (C++)</span>, SQL, and database systems.
+            </p>
+            <div class="about-contact reveal-item">
+              <a href="mailto:iworkwithpriyanshu@gmail.com" class="contact-chip">
+                <span class="chip-icon">✉</span> iworkwithpriyanshu@gmail.com
+              </a>
+              <a href="tel:+919667521982" class="contact-chip">
+                <span class="chip-icon">✆</span> +91-9667521982
+              </a>
+            </div>
+          </div>
+          <div class="about-visual">
+            <div class="hud-panel reveal-item">
+              <div class="panel-header">
+                <span class="panel-dot"></span>
+                OPERATOR: PRIYANSHU RAJ
+              </div>
+              <div class="hud-stats-grid">
+                <div class="hud-stat reveal-item">
+                  <div class="hud-stat-value" data-counter="8.02">0</div>
+                  <div class="hud-stat-label">CGPA / 10</div>
+                </div>
+                <div class="hud-stat reveal-item">
+                  <div class="hud-stat-value" data-counter="2">0</div>
+                  <div class="hud-stat-label">AI PROJECTS</div>
+                </div>
+                <div class="hud-stat reveal-item">
+                  <div class="hud-stat-value" data-counter="3">0</div>
+                  <div class="hud-stat-label">VOLUNTEER ROLES</div>
+                </div>
+                <div class="hud-stat reveal-item">
+                  <div class="hud-stat-value" data-counter="5">0</div>
+                  <div class="hud-stat-label">TECHNOLOGIES</div>
+                </div>
+              </div>
+              <div class="panel-divider"></div>
+              <div class="panel-info-row">
+                <span class="info-key">INSTITUTION</span>
+                <span class="info-val">KIET, Ghaziabad</span>
+              </div>
+              <div class="panel-info-row">
+                <span class="info-key">DEGREE</span>
+                <span class="info-val">B.Tech CSE</span>
+              </div>
+              <div class="panel-info-row">
+                <span class="info-key">BATCH</span>
+                <span class="info-val">2024 – 2028</span>
+              </div>
+              <div class="panel-info-row">
+                <span class="info-key">STATUS</span>
+                <span class="info-val status-active">● ACTIVE</span>
+              </div>
+              <div class="panel-scan-line"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SKILLS SECTION ========== -->
+    <section id="skills" class="section skills-section" aria-label="Skills">
+      <div class="section-container">
+        <div class="section-header reveal-item">
+          <div class="section-tag">[ CAPABILITY MATRIX ]</div>
+          <h2 class="section-title">Core <span class="accent">Skills</span></h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Category 1 -->
+          <div class="skill-category reveal-item">
+            <div class="skill-cat-header">
+              <span class="cat-icon">⟨/⟩</span>
+              <h3>Programming &amp; Querying</h3>
+            </div>
+            <div class="skill-bars">
+              <div class="skill-bar-item" data-skill="C / C++" data-level="85">
+                <div class="skill-bar-header"><span>C / C++</span><span class="skill-pct">85%</span></div>
+                <div class="skill-track">
+                  <div class="skill-fill" data-width="85"></div>
+                </div>
+              </div>
+              <div class="skill-bar-item" data-skill="Python" data-level="90">
+                <div class="skill-bar-header"><span>Python</span><span class="skill-pct">90%</span></div>
+                <div class="skill-track">
+                  <div class="skill-fill" data-width="90"></div>
+                </div>
+              </div>
+              <div class="skill-bar-item" data-skill="JavaScript" data-level="80">
+                <div class="skill-bar-header"><span>JavaScript (ES6)</span><span class="skill-pct">80%</span></div>
+                <div class="skill-track">
+                  <div class="skill-fill" data-width="80"></div>
+                </div>
+              </div>
+              <div class="skill-bar-item" data-skill="SQL" data-level="78">
+                <div class="skill-bar-header"><span>SQL</span><span class="skill-pct">78%</span></div>
+                <div class="skill-track">
+                  <div class="skill-fill" data-width="78"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 2 -->
+          <div class="skill-category reveal-item">
+            <div class="skill-cat-header">
+              <span class="cat-icon">⬡</span>
+              <h3>AI &amp; Machine Learning</h3>
+            </div>
+            <div class="skill-bars">
+              <div class="skill-bar-item" data-level="88">
+                <div class="skill-bar-header"><span>Machine Learning</span><span class="skill-pct">88%</span></div>
+                <div class="skill-track">
+                  <div class="skill-fill" data-width="88"></div>
+                </div>
+              </div>
+              <div class="skill-bar-item" data-level="85">
+                <div class="skill-bar-header"><span>NLP &amp; Deep Learning</span><span class="skill-pct">85%</span>
+                </div>
+                <div class="skill-track">
+                  <div class="skill-fill" data-width="85"></div>
+                </div>
+              </div>
+              <div class="skill-bar-item" data-level="87">
+                <div class="skill-bar-header"><span>Generative AI / LLMs</span><span class="skill-pct">87%</span></div>
+                <div class="skill-track">
+                  <div class="skill-fill" data-width="87"></div>
+                </div>
+              </div>
+              <div class="skill-bar-item" data-level="83">
+                <div class="skill-bar-header"><span>RAG Pipelines</span><span class="skill-pct">83%</span></div>
+                <div class="skill-track">
+                  <div class="skill-fill" data-width="83"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 3 -->
+          <div class="skill-category reveal-item">
+            <div class="skill-cat-header">
+              <span class="cat-icon">⬡</span>
+              <h3>Frameworks &amp; Tools</h3>
+            </div>
+            <div class="skill-bars">
+              <div class="skill-bar-item" data-level="86">
+                <div class="skill-bar-header"><span>LangChain / LangGraph</span><span class="skill-pct">86%</span></div>
+                <div class="skill-track">
+                  <div class="skill-fill" data-width="86"></div>
+                </div>
+              </div>
+              <div class="skill-bar-item" data-level="82">
+                <div class="skill-bar-header"><span>FastAPI</span><span class="skill-pct">82%</span></div>
+                <div class="skill-track">
+                  <div class="skill-fill" data-width="82"></div>
+                </div>
+              </div>
+              <div class="skill-bar-item" data-level="75">
+                <div class="skill-bar-header"><span>Flutter / Dart</span><span class="skill-pct">75%</span></div>
+                <div class="skill-track">
+                  <div class="skill-fill" data-width="75"></div>
+                </div>
+              </div>
+              <div class="skill-bar-item" data-level="80">
+                <div class="skill-bar-header"><span>Agentic AI / Gemini</span><span class="skill-pct">80%</span></div>
+                <div class="skill-track">
+                  <div class="skill-fill" data-width="80"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 4 -->
+          <div class="skill-category reveal-item">
+            <div class="skill-cat-header">
+              <span class="cat-icon">▦</span>
+              <h3>Data Visualization</h3>
+            </div>
+            <div class="skill-badges">
+              <span class="skill-badge">MS Excel</span>
+              <span class="skill-badge">Power BI</span>
+              <span class="skill-badge">Tableau</span>
+              <span class="skill-badge gold">Embeddings</span>
+              <span class="skill-badge gold">Vector Search</span>
+              <span class="skill-badge red">Computer Vision</span>
+              <span class="skill-badge red">PSNR / SSIM</span>
+              <span class="skill-badge">DSA (C++)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== EXPERIENCE SECTION ========== -->
+    <section id="experience" class="section experience-section" aria-label="Experience">
+      <div class="section-container">
+        <div class="section-header reveal-item">
+          <div class="section-tag">[ MISSION LOG ]</div>
+          <h2 class="section-title">Experience &amp; <span class="accent">Research</span></h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="timeline">
+          <div class="timeline-line"></div>
+
+          <article class="timeline-entry reveal-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-panel">
+              <div class="tl-header">
+                <div>
+                  <h3 class="tl-title">Hackathon Participant &amp; Research Contributor</h3>
+                  <span class="tl-org">Various Platforms &amp; KIET Group of Institutions</span>
+                </div>
+                <span class="tl-date">2025 – 2026</span>
+              </div>
+              <div class="tl-tags">
+                <span class="tl-tag">Python</span>
+                <span class="tl-tag">ML</span>
+                <span class="tl-tag">NLP</span>
+                <span class="tl-tag">Computer Vision</span>
+              </div>
+              <ul class="tl-points">
+                <li>Built AI-driven full-stack solutions during multiple competitive hackathons</li>
+                <li>Applied ML, NLP, and word embeddings for intelligent decision-making systems</li>
+                <li>Co-researched a paper on <span class="highlight">digital image deblurring</span> with an Assistant
+                  Professor</li>
+                <li>Evaluated deblurring models using <span class="highlight">PSNR and SSIM metrics</span> for
+                  quantitative assessment</li>
+              </ul>
+              <div class="tl-status">● ONGOING</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROJECTS SECTION ========== -->
+    <section id="projects" class="section projects-section" aria-label="Projects">
+      <div class="section-container">
+        <div class="section-header reveal-item">
+          <div class="section-tag">[ ACTIVE DEPLOYMENTS ]</div>
+          <h2 class="section-title">Featured <span class="accent">Projects</span></h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="projects-grid">
+
+          <!-- Project 1 -->
+          <article class="project-card reveal-item" tabindex="0" aria-label="AI Resume Analyzer project">
+            <div class="card-inner">
+              <div class="card-front">
+                <div class="card-corner-tl"></div>
+                <div class="card-corner-tr"></div>
+                <div class="card-corner-bl"></div>
+                <div class="card-corner-br"></div>
+                <div class="card-front-content">
+                  <div class="project-id">PROJECT_01</div>
+                  <h3 class="project-name">AI Resume Analyzer</h3>
+                  <p class="project-period">Jan 2026 – Feb 2026</p>
+                  <div class="project-stack">
+                    <span class="stack-badge">LangChain</span>
+                    <span class="stack-badge">Gemini</span>
+                    <span class="stack-badge">FastAPI</span>
+                    <span class="stack-badge">RAG</span>
+                  </div>
+                  <div class="card-hover-hint">[ HOVER TO ANALYZE ]</div>
+                </div>
+                <div class="card-glow-border"></div>
+              </div>
+              <div class="card-back">
+                <div class="card-back-content">
+                  <h3 class="back-title">AI Resume Analyzer</h3>
+                  <ul class="back-points">
+                    <li>RAG architecture + embeddings for intelligent resume evaluation &amp; Q&amp;A</li>
+                    <li>Vector search with Gemini to analyze resumes vs job descriptions</li>
+                    <li>FastAPI backend for document processing &amp; real-time AI analysis</li>
+                    <li>Identifies skill gaps and generates personalized recommendations</li>
+                  </ul>
+                  <div class="back-actions">
+                    <button class="back-btn btn-analyze" onclick="window.open('#','_blank')">
+                      ANALYZE →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card reveal-item" tabindex="0" aria-label="AI Chatbot System project">
+            <div class="card-inner">
+              <div class="card-front">
+                <div class="card-corner-tl"></div>
+                <div class="card-corner-tr"></div>
+                <div class="card-corner-bl"></div>
+                <div class="card-corner-br"></div>
+                <div class="card-front-content">
+                  <div class="project-id">PROJECT_02</div>
+                  <h3 class="project-name">AI Chatbot System</h3>
+                  <p class="project-period">Feb 2026</p>
+                  <div class="project-stack">
+                    <span class="stack-badge">LangGraph</span>
+                    <span class="stack-badge">LangChain</span>
+                    <span class="stack-badge">Gemini</span>
+                    <span class="stack-badge">FastAPI</span>
+                  </div>
+                  <div class="card-hover-hint">[ HOVER TO DEPLOY ]</div>
+                </div>
+                <div class="card-glow-border"></div>
+              </div>
+              <div class="card-back">
+                <div class="card-back-content">
+                  <h3 class="back-title">AI Chatbot System</h3>
+                  <ul class="back-points">
+                    <li>Stateful AI chatbot using LangGraph for multi-step conversations</li>
+                    <li>Conditional routing &amp; graph-based execution nodes</li>
+                    <li>Gemini LLM for contextual, memory-aware query handling</li>
+                    <li>FastAPI endpoints for real-time chatbot interaction</li>
+                  </ul>
+                  <div class="back-actions">
+                    <button class="back-btn btn-deploy" onclick="window.open('#','_blank')">
+                      DEPLOY →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== VOLUNTEERING SECTION ========== -->
+    <section id="volunteering" class="section volunteering-section" aria-label="Volunteering">
+      <div class="section-container">
+        <div class="section-header reveal-item">
+          <div class="section-tag">[ FIELD OPERATIONS ]</div>
+          <h2 class="section-title">Community <span class="accent">Impact</span></h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="volunteer-grid">
+
+          <article class="volunteer-card reveal-item">
+            <div class="vol-icon-wrap">
+              <span class="vol-icon">⬡</span>
+            </div>
+            <div class="vol-content">
+              <div class="vol-header">
+                <h3>Tech Community Volunteer</h3>
+                <span class="vol-org">Google Developers Group</span>
+              </div>
+              <span class="vol-date">Sept 2024 – Present</span>
+              <p class="vol-desc">
+                Mentoring students in Web Development and Data Structures &amp; Algorithms.
+                Active contributor to the developer community and open-source culture.
+              </p>
+              <span class="vol-badge">● ACTIVE</span>
+            </div>
+          </article>
+
+          <article class="volunteer-card reveal-item">
+            <div class="vol-icon-wrap">
+              <span class="vol-icon">◈</span>
+            </div>
+            <div class="vol-content">
+              <div class="vol-header">
+                <h3>ML Coordinator</h3>
+                <span class="vol-org">Technical Club — KIET</span>
+              </div>
+              <span class="vol-date">2024 – Present</span>
+              <p class="vol-desc">
+                Conducting AI/ML sessions and guiding students through end-to-end machine
+                learning projects — from data preparation to model deployment.
+              </p>
+              <span class="vol-badge">● ACTIVE</span>
+            </div>
+          </article>
+
+          <article class="volunteer-card reveal-item">
+            <div class="vol-icon-wrap">
+              <span class="vol-icon">⚡</span>
+            </div>
+            <div class="vol-content">
+              <div class="vol-header">
+                <h3>Hackathon Organizer</h3>
+                <span class="vol-org">National &amp; Institutional Events</span>
+              </div>
+              <span class="vol-date">2024 – Present</span>
+              <p class="vol-desc">
+                Organized multiple hackathons including a national-level event, coordinating
+                logistics, problem statements, and judging panels for 100+ participants.
+              </p>
+              <span class="vol-badge gold-badge">◆ NATIONAL</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT SECTION ========== -->
+    <section id="contact" class="section contact-section" aria-label="Contact">
+      <div class="section-container">
+        <div class="section-header reveal-item">
+          <div class="section-tag">[ OPEN COMM CHANNEL ]</div>
+          <h2 class="section-title">Establish <span class="accent">Contact</span></h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info reveal-item">
+            <p class="contact-intro">
+              Open to collaboration on AI/ML projects, research opportunities,
+              and innovative hackathon ideas. Let's build something extraordinary.
+            </p>
+            <div class="contact-links">
+              <a href="mailto:iworkwithpriyanshu@gmail.com" class="contact-link-item" aria-label="Email">
+                <span class="link-icon">✉</span>
+                <div>
+                  <span class="link-label">EMAIL</span>
+                  <span class="link-value">iworkwithpriyanshu@gmail.com</span>
+                </div>
+              </a>
+              <a href="tel:+919667521982" class="contact-link-item" aria-label="Phone">
+                <span class="link-icon">✆</span>
+                <div>
+                  <span class="link-label">PHONE</span>
+                  <span class="link-value">+91-9667521982</span>
+                </div>
+              </a>
+              <a href="https://www.linkedin.com/in/priyanshu-raj-174662319/" target="_blank" rel="noopener"
+                class="contact-link-item" aria-label="LinkedIn">
+                <span class="link-icon">in</span>
+                <div>
+                  <span class="link-label">LINKEDIN</span>
+                  <span class="link-value">linkedin.com/in/priyanshu-raj</span>
+                </div>
+              </a>
+              <a href="https://github.com/TechTonicWavee" target="_blank" rel="noopener" class="contact-link-item"
+                aria-label="GitHub">
+                <span class="link-icon">⌥</span>
+                <div>
+                  <span class="link-label">GITHUB</span>
+                  <span class="link-value">github.com/priyanshuraj</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-form-wrap reveal-item">
+            <form id="contact-form" novalidate aria-label="Contact form">
+              <div class="form-status" id="form-status" role="alert" aria-live="polite"></div>
+              <div class="form-group">
+                <label for="name">NAME</label>
+                <input type="text" id="name" name="name" placeholder="YOUR DESIGNATION" required autocomplete="name" />
+                <div class="form-line"></div>
+              </div>
+              <div class="form-group">
+                <label for="email">EMAIL</label>
+                <input type="email" id="email" name="email" placeholder="YOUR.COMM@ADDRESS" required
+                  autocomplete="email" />
+                <div class="form-line"></div>
+              </div>
+              <div class="form-group">
+                <label for="message">MESSAGE</label>
+                <textarea id="message" name="message" rows="5" placeholder="TRANSMIT YOUR MESSAGE..."
+                  required></textarea>
+                <div class="form-line"></div>
+              </div>
+              <button type="submit" class="btn-fire" id="fire-btn">
+                <span class="fire-fill" id="fire-fill"></span>
+                <span class="fire-text" id="fire-text">TRANSMIT MESSAGE</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer id="footer" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-reactor">
+        <svg width="40" height="40" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#00d4ff" stroke-width="2" opacity="0.3" />
+          <circle cx="60" cy="60" r="35" fill="none" stroke="#00d4ff" stroke-width="2" opacity="0.5"
+            class="footer-ring-rotate" />
+          <circle cx="60" cy="60" r="22" fill="#00d4ff22" stroke="#00d4ff" stroke-width="2.5" class="core-pulse" />
+          <circle cx="60" cy="60" r="10" fill="#00d4ff88" class="core-pulse-inner" />
+          <circle cx="60" cy="60" r="4" fill="#ffffff" />
+        </svg>
+      </div>
+      <div class="footer-main">
+        <div class="footer-status">JARVIS SYSTEM ACTIVE</div>
+        <div class="footer-name">PRIYANSHU RAJ</div>
+        <div class="footer-copy">
+          &copy; 2026 Priyanshu Raj — Portfolio v4.8.2
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:iworkwithpriyanshu@gmail.com" class="footer-link" aria-label="Email">✉</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener" class="footer-link" aria-label="LinkedIn">in</a>
+        <a href="https://github.com" target="_blank" rel="noopener" class="footer-link" aria-label="GitHub">⌥</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
